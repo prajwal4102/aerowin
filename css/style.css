@@ -219,7 +219,7 @@ a { color: inherit; text-decoration: none; }
 .stats {
   margin-top: clamp(60px, 7vw, 90px);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--hairline);
   padding-top: 44px;
   gap: 20px;
@@ -383,6 +383,17 @@ a { color: inherit; text-decoration: none; }
 .crow__label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--steel); }
 .crow a { color: var(--ink); font-weight: 500; }
 .crow a:hover { color: var(--steel); }
+.contact__map { margin-top: 30px; }
+.contact__map iframe {
+  display: block; width: 100%; height: 240px; border: 0;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(16, 24, 32, 0.1);
+}
+.contact__map-cta {
+  display: inline-block; margin-top: 12px;
+  font-size: 0.9rem; font-weight: 600; color: var(--steel);
+}
+.contact__map-cta:hover { color: var(--steel-dark); }
 .contact__form {
   background: var(--bg-alt);
   border-radius: 26px;

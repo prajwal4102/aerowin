@@ -1,0 +1,34 @@
+name: Deploy website to S3
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Show identity AWS sees
+        run: aws sts get-caller-identity
+
+      - name: Sync files to S3
+        run: |
+          aws s3 sync . s3://aerowinmpl.com \
+            --delete \
+            --exclude ".git/*" \
+            --exclude ".github/*" \
+            --exclude ".claude/*" \
+            --exclude "assets/models/0554881*" \
+            --exclude "assets/models/RTA120S001E*" \
+            --exclude "assets/models/MY INPROVED*" \
+            --exclude "aerowin logo.png" \
+            --exclude "aerowin logo 2.png"
