@@ -8,7 +8,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { STLLoader } from "three/addons/loaders/STLLoader.js";
 import * as BufferGeometryUtils from "three/addons/utils/BufferGeometryUtils.js";
 
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -265,60 +264,71 @@ const heroAPI = (function heroScene() {
   const N = parts.length;
   parts.forEach(p => { scene.add(p); p.visible = false; });
 
-  /* --- turbofan: hero + showcase slot 0 --- */
-  loader.load("assets/models/turbofan.glb", gltf => {
-    prepOriginalMaterials(gltf.scene);
-
-    if (heroAPI) {
-      const heroCopy = wrapNormalized(cloneWithMaterials(gltf.scene), 5.2);
-      heroAPI.holder.add(heroCopy);
-    }
-    const showCopy = wrapNormalized(gltf.scene, 3.7);
-    parts[0].add(showCopy);
-  }, undefined, err => console.warn("turbofan load failed", err));
-
-  /* --- CAD sample: steel re-style --- */
-  loader.load("assets/models/engine.glb", gltf => {
-    restyleAsSteel(gltf.scene);
-    parts[1].add(wrapNormalized(gltf.scene, 3.4));
-  }, undefined, err => console.warn("engine load failed", err));
-
-  const stlLoader = new STLLoader();
-
-  /* Customer part — RTA120S001E front housing (single STL) */
-  stlLoader.load("assets/models/custom-front-housing.stl", geo => {
-    const creased = BufferGeometryUtils.toCreasedNormals(geo, Math.PI / 5);
-    parts[2].add(wrapNormalized(new THREE.Mesh(creased, steelMachined()), 3.4));
-  }, undefined, err => console.warn("front housing load failed", err));
-
-  /* Customer part — impeller (single STL, polished finish) */
-  stlLoader.load("assets/models/custom-impeller.stl", geo => {
-    const creased = BufferGeometryUtils.toCreasedNormals(geo, Math.PI / 5);
-    creased.rotateX(-Math.PI / 2); // Z-up STL -> hub axis vertical
-    parts[4].add(wrapNormalized(new THREE.Mesh(creased, steelPolished()), 3.2));
-  }, undefined, err => console.warn("impeller load failed", err));
-
-  /* Customer part — STL assembly exported from STEP (assembly coordinates preserved) */
-  const stlParts = [
-    { file: "assets/models/custom-main.stl", mat: steelMachined },
-    { file: "assets/models/custom-sub-1.stl", mat: steelPolished },
-    { file: "assets/models/custom-sub-2.stl", mat: steelPolished },
-  ];
-  const customAsm = new THREE.Group();
-  let stlLeft = stlParts.length;
-  function stlDone() {
-    if (--stlLeft === 0 && customAsm.children.length) {
-      parts[3].add(wrapNormalized(customAsm, 3.6));
-    }
+  /* Customer GLBs carry no materials: apply steel + crease-aware normals. */
+  function applySteel(root, matFor) {
+    const meshes = [];
+    root.traverse(o => { if (o.isMesh) meshes.push(o); });
+    // largest mesh first, so "main part" material mapping is stable
+    meshes.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
+    meshes.forEach((o, i) => {
+      o.geometry = BufferGeometryUtils.toCreasedNormals(o.geometry, Math.PI / 5);
+      o.material = matFor(i);
+    });
+    return root;
   }
-  stlParts.forEach(def => {
-    stlLoader.load(def.file, geo => {
-      // smooth curved faces, keep machined edges crisp
-      const creased = BufferGeometryUtils.toCreasedNormals(geo, Math.PI / 5);
-      customAsm.add(new THREE.Mesh(creased, def.mat()));
-      stlDone();
-    }, undefined, err => { console.warn("STL load failed", def.file, err); stlDone(); });
-  });
+
+  /* ---- Prioritized sequential loading: the hero/first part arrives first,
+         the rest follow one by one in scroll order, so first paint is fast. ---- */
+  const modelQueue = [
+    {
+      url: "assets/models/turbofan.glb",
+      add(gltf) {
+        prepOriginalMaterials(gltf.scene);
+        if (heroAPI) heroAPI.holder.add(wrapNormalized(cloneWithMaterials(gltf.scene), 5.2));
+        parts[0].add(wrapNormalized(gltf.scene, 3.7));
+      }
+    },
+    {
+      url: "assets/models/engine.glb",
+      add(gltf) {
+        restyleAsSteel(gltf.scene);
+        parts[1].add(wrapNormalized(gltf.scene, 3.4));
+      }
+    },
+    {
+      url: "assets/models/front-housing.glb",
+      add(gltf) {
+        applySteel(gltf.scene, () => steelMachined());
+        parts[2].add(wrapNormalized(gltf.scene, 3.4));
+      }
+    },
+    {
+      url: "assets/models/housing-asm.glb",
+      add(gltf) {
+        applySteel(gltf.scene, i => (i === 0 ? steelMachined() : steelPolished()));
+        parts[3].add(wrapNormalized(gltf.scene, 3.6));
+      }
+    },
+    {
+      url: "assets/models/impeller.glb",
+      add(gltf) {
+        applySteel(gltf.scene, () => steelPolished());
+        gltf.scene.traverse(o => { if (o.isMesh) o.geometry.rotateX(-Math.PI / 2); }); // hub axis vertical
+        parts[4].add(wrapNormalized(gltf.scene, 3.2));
+      }
+    },
+  ];
+  (function loadNext(i) {
+    if (i >= modelQueue.length) return;
+    loader.load(modelQueue[i].url,
+      gltf => {
+        try { modelQueue[i].add(gltf); }
+        catch (e) { console.warn("model setup failed", modelQueue[i].url, e); }
+        loadNext(i + 1);
+      },
+      undefined,
+      err => { console.warn("model load failed", modelQueue[i].url, err); loadNext(i + 1); });
+  })(0);
 
   function setOpacity(group, v) {
     group.traverse(o => {
