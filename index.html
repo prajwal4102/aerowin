@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aerowin Manufacturing Pvt Ltd — Precision Engineered to Fly</title>
+  <meta name="description" content="Aerowin Manufacturing Pvt Ltd (aerowinmpl.com) — AS9100 Rev D & ISO 9001:2015 certified precision manufacturing: 5-axis CNC milling, turning, grinding, special processes, assembly & kitting for aerospace, defence, medical, semiconductor and energy industries." />
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+</head>
+<body>
+
+  <!-- ======= Loader ======= -->
+  <div class="loader" id="loader">
+    <img src="assets/logo-mark.png" alt="Aerowin" class="loader__logo" />
+  </div>
+
+  <!-- ======= Navigation ======= -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="nav__brand">
+        <img src="assets/logo-mark.png" alt="Aerowin logo" class="nav__logo nav__logo--navy" />
+        <img src="assets/logo-mark-light.png" alt="" aria-hidden="true" class="nav__logo nav__logo--light" />
+        <span class="nav__name">AEROWIN<small>MANUFACTURING PVT LTD</small></span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#home">Overview</a>
+        <a href="#about">Company</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#services">Capabilities</a>
+        <a href="#industries">Industries</a>
+        <a href="#quality">Quality</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="nav__cta">Get a Quote</a>
+      <button class="nav__burger" id="navBurger" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======= Hero ======= -->
+  <section class="hero" id="home">
+    <div class="hero__copy">
+      <p class="hero__eyebrow reveal">AEROWIN MANUFACTURING PVT LTD</p>
+      <h1 class="hero__title reveal">Precision.<br />Engineered to fly.</h1>
+      <p class="hero__sub reveal">
+        Build-to-print manufacturing for flight-critical components —
+        machined, finished, inspected and delivered ready to integrate.
+      </p>
+      <div class="hero__actions reveal">
+        <a href="#showcase" class="btn btn--primary">Explore capabilities</a>
+        <a href="#contact" class="link-arrow">Request a quote <span>›</span></a>
+      </div>
+    </div>
+    <div class="hero__stage">
+      <canvas id="heroCanvas" class="hero__canvas"></canvas>
+    </div>
+    <p class="hero__cert reveal">AS9100 Rev D &nbsp;·&nbsp; ISO 9001:2015 &nbsp;·&nbsp; ±5 µm verified accuracy</p>
+  </section>
+
+  <!-- ======= About / Stats ======= -->
+  <section class="about section" id="about">
+    <div class="container-narrow">
+      <h2 class="statement reveal">
+        One partner for every precision mechanical need.
+        <span>From raw material to flight-ready assembly.</span>
+      </h2>
+      <p class="statement-sub reveal">
+        Aerowin serves the world's most demanding OEMs with high-mix,
+        low-volume agility and serial-production discipline — on a digitally
+        connected, fully traceable shop floor in Bengaluru, India.
+      </p>
+    </div>
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat"><span class="stat__num" data-count="18" data-suffix="+">0</span><span class="stat__label">years of precision</span></div>
+        <div class="stat"><span class="stat__num" data-count="40" data-suffix="+">0</span><span class="stat__label">CNC machines</span></div>
+        <div class="stat"><span class="stat__num" data-count="5" data-suffix="M+">0</span><span class="stat__label">parts delivered</span></div>
+        <div class="stat"><span class="stat__num" data-count="150" data-suffix="+">0</span><span class="stat__label">global customers</span></div>
+        <div class="stat"><span class="stat__num" data-count="50" data-suffix="k">0</span><span class="stat__label">sq ft facility</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= 3D Showcase (Apple-style sticky scroll) ======= -->
+  <section class="showcase" id="showcase" data-nav-dark>
+    <div class="showcase__sticky">
+      <canvas id="showcaseCanvas" class="showcase__canvas"></canvas>
+      <div class="showcase__header">
+        <h2>Machined. <em>In motion.</em></h2>
+      </div>
+
+      <div class="showcase__caption" data-step="0">
+        <span class="showcase__index">01 — 5-AXIS MILLING</span>
+        <h3>Turbofan Engine</h3>
+        <p>Fan, compressor and turbine airfoils milled on full 5-axis
+        centres in titanium and nickel alloys — held to ±5 µm.</p>
+      </div>
+      <div class="showcase__caption" data-step="1">
+        <span class="showcase__index">02 — MACHINED COMPONENTS</span>
+        <h3>Engine Assembly</h3>
+        <p>Blocks, heads, cranks and covers — milled, turned, honed and
+        inspected as complete, ready-to-run assemblies.</p>
+      </div>
+      <div class="showcase__caption" data-step="2">
+        <span class="showcase__index">03 — TURN-MILL COMPLETE</span>
+        <h3>Front Housing</h3>
+        <p>A thin-walled front housing turn-milled from solid —
+        bores, faces and mounting features finished in one clamping
+        for perfect concentricity.</p>
+      </div>
+      <div class="showcase__caption" data-step="3">
+        <span class="showcase__index">04 — MILL, TURN &amp; DRILL</span>
+        <h3>Precision Housing</h3>
+        <p>A flanged housing machined complete from solid billet —
+        bored, pocketed and drilled in one setup, with sealing faces
+        and bolt circles held to drawing tolerance.</p>
+      </div>
+
+      <div class="showcase__progress">
+        <span class="showcase__dot" data-step="0"></span>
+        <span class="showcase__dot" data-step="1"></span>
+        <span class="showcase__dot" data-step="2"></span>
+        <span class="showcase__dot" data-step="3"></span>
+      </div>
+      <p class="showcase__hint">Scroll to explore &nbsp;·&nbsp; drag to rotate</p>
+    </div>
+  </section>
+
+  <!-- ======= Services ======= -->
+  <section class="services section" id="services">
+    <div class="container">
+      <h2 class="h2 reveal">End-to-end manufacturing.<br /><span class="muted-head">Under one roof.</span></h2>
+      <div class="services__grid">
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>CNC Milling</h3>
+          <p>3, 4 and full 5-axis machining centres — HMCs with multi-pallet
+          loading and VMCs for complex prismatic parts in titanium, nickel
+          alloys, hardened steels and aluminium.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="2.6"/><path d="M5 5v9c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V5"/><path d="M12 17.6V21M9 20h6"/></svg>
+          </div>
+          <h3>CNC Turning &amp; Turn-Mill</h3>
+          <p>Multi-axis turn-mill centres with live tooling, hollow chucks and
+          bar feeders — shafts, bushings and fittings up to Ø200 mm, finished
+          in a single setup.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="9" cy="12" r="2"/><path d="M15 6l6 6-6 6"/></svg>
+          </div>
+          <h3>Precision Grinding</h3>
+          <p>Cylindrical, centerless and surface grinding — CNC and
+          conventional — for bearing fits, seal faces and mirror finishes on
+          hardened components.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 4.5L19 9l-4 3.5L16 18l-4-2.5L8 18l1-5.5L5 9l5-1.5z"/></svg>
+          </div>
+          <h3>Special Processes</h3>
+          <p>Anodising, plating, passivation, heat treatment, painting and NDT
+          (FPI, MPI, ultrasonic) — executed through our NADCAP and OEM-approved
+          partner network.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="7" height="7" rx="1"/><rect x="14" y="8" width="7" height="7" rx="1"/><path d="M10 11.5h4M12 15v4M8 19h8"/></svg>
+          </div>
+          <h3>Assembly &amp; Kitting</h3>
+          <p>Sub-assemblies, helicoil insertion, bearing and bushing fitment,
+          box builds and laser part-marking — delivered as kits ready for your
+          integration line.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>
+          </div>
+          <h3>Materials &amp; Managed Services</h3>
+          <p>Certified raw material sourcing — titanium, nickel and cobalt
+          alloys, PH steels, aluminium — plus castings, forgings and fully
+          managed outsourced supply programs.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Industries ======= -->
+  <section class="industries section" id="industries">
+    <div class="container">
+      <h2 class="h2 reveal">Trusted where failure<br /><span class="muted-head">is not an option.</span></h2>
+      <div class="industries__grid">
+        <div class="ind reveal"><h3>Aerospace</h3><p>Engine, actuation and structural components for the world's leading primes.</p></div>
+        <div class="ind reveal"><h3>Defence &amp; Space</h3><p>Mission-critical hardware built to military and space-grade standards.</p></div>
+        <div class="ind reveal"><h3>Medical</h3><p>Implant-grade machining and surgical instrument components.</p></div>
+        <div class="ind reveal"><h3>Semiconductor</h3><p>Ultra-clean, high-tolerance parts for wafer-fab equipment.</p></div>
+        <div class="ind reveal"><h3>Energy</h3><p>Turbomachinery and power-generation components that endure.</p></div>
+        <div class="ind reveal"><h3>Oil &amp; Gas</h3><p>Corrosion-resistant precision parts for downhole and subsea systems.</p></div>
+        <div class="ind reveal"><h3>Robotics</h3><p>Lightweight, high-accuracy components for automation platforms.</p></div>
+        <div class="ind reveal"><h3>Electronics</h3><p>RF, microwave and high-frequency enclosures and heat-sinks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Quality ======= -->
+  <section class="quality section" id="quality">
+    <div class="container">
+      <div class="quality__grid">
+        <div class="quality__text">
+          <h2 class="h2 reveal">Measured.<br />Documented.<br /><span class="muted-head">Guaranteed.</span></h2>
+          <p class="lead reveal">
+            Every Aerowin part ships with its pedigree — inspected in a
+            temperature-controlled metrology lab and backed by complete
+            documentation, from raw material certificate to final COC.
+          </p>
+          <div class="quality__badges reveal">
+            <div class="badge"><strong>AS9100</strong><span>Rev D</span></div>
+            <div class="badge"><strong>ISO 9001</strong><span>:2015</span></div>
+            <div class="badge"><strong>NADCAP</strong><span>Partner Network</span></div>
+            <div class="badge"><strong>NABL</strong><span>Calibrated</span></div>
+          </div>
+        </div>
+        <div class="quality__lists reveal">
+          <div class="qlist">
+            <h4>Metrology Lab</h4>
+            <ul>
+              <li>Zeiss CMM with PC-DMIS</li>
+              <li>Vision measuring system</li>
+              <li>Roundness &amp; roughness testers</li>
+              <li>Profile projector &amp; height masters</li>
+              <li>Temperature-controlled inspection room</li>
+            </ul>
+          </div>
+          <div class="qlist">
+            <h4>Documentation</h4>
+            <ul>
+              <li>FAIR per AS9102</li>
+              <li>PPAP &amp; control plans</li>
+              <li>SPC data &amp; Cpk reports</li>
+              <li>NDT &amp; material certs</li>
+              <li>Full lot traceability &amp; COC</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Process ======= -->
+  <section class="process section">
+    <div class="container">
+      <h2 class="h2 reveal">From drawing to delivery.<br /><span class="muted-head">In four steps.</span></h2>
+      <div class="process__grid">
+        <div class="step reveal"><span class="step__num">01</span><h3>RFQ &amp; Review</h3><p>Send your drawings — our engineers respond with a detailed, no-obligation quote within 48 hours.</p></div>
+        <div class="step reveal"><span class="step__num">02</span><h3>Engineering &amp; NPI</h3><p>CAM programming, custom fixturing and first-article planning on SolidWorks and Siemens NX.</p></div>
+        <div class="step reveal"><span class="step__num">03</span><h3>Production</h3><p>Three-shift CNC production with in-process inspection and live order status for every PO.</p></div>
+        <div class="step reveal"><span class="step__num">04</span><h3>Inspect &amp; Deliver</h3><p>CMM-verified, documented, packed and delivered on time — anywhere in the world.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA band ======= -->
+  <section class="cta-band" data-nav-dark>
+    <div class="container cta-band__inner reveal">
+      <h2>Have a part in mind?</h2>
+      <p>Send us your drawing today and receive a no-obligation quote within 48 hours.</p>
+      <a href="#contact" class="btn btn--light">Start your project</a>
+    </div>
+  </section>
+
+  <!-- ======= Contact ======= -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="contact__grid">
+        <div class="contact__info">
+          <h2 class="h2 reveal">Let's build<br /><span class="muted-head">something precise.</span></h2>
+          <div class="contact__rows reveal">
+            <div class="crow"><span class="crow__label">Email</span><a href="mailto:info@aerowinmpl.com">info@aerowinmpl.com</a></div>
+            <div class="crow"><span class="crow__label">Phone</span><a href="tel:+918000000000">+91 80 0000 0000</a></div>
+            <div class="crow"><span class="crow__label">Works</span><span>Aerowin Manufacturing Pvt Ltd,<br />Industrial Area, Bengaluru,<br />Karnataka, India</span></div>
+            <div class="crow"><span class="crow__label">Web</span><a href="https://aerowinmpl.com">aerowinmpl.com</a></div>
+          </div>
+        </div>
+        <form class="contact__form reveal" id="quoteForm">
+          <div class="form__row">
+            <div class="field"><label for="fName">Name</label><input id="fName" type="text" placeholder="Your name" required /></div>
+            <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" placeholder="you@company.com" required /></div>
+          </div>
+          <div class="field"><label for="fCompany">Company</label><input id="fCompany" type="text" placeholder="Company name" /></div>
+          <div class="field"><label for="fMsg">Project details</label><textarea id="fMsg" rows="5" placeholder="Tell us about your part — material, quantity, tolerance…" required></textarea></div>
+          <button type="submit" class="btn btn--primary btn--full">Request quote</button>
+          <p class="form__note" id="formNote"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="assets/logo-full.png" alt="Aerowin Manufacturing" class="footer__logo" />
+        <p>Precision engineered to fly. AS9100 Rev D and ISO 9001:2015
+        certified manufacturing partner for the world's most demanding
+        industries.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#quality">Quality</a>
+        <a href="#industries">Industries</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer__col">
+        <h4>Capabilities</h4>
+        <a href="#services">CNC Milling</a>
+        <a href="#services">CNC Turning</a>
+        <a href="#services">Grinding</a>
+        <a href="#services">Assembly &amp; Kitting</a>
+      </div>
+      <div class="footer__col">
+        <h4>Reach Us</h4>
+        <a href="mailto:info@aerowinmpl.com">info@aerowinmpl.com</a>
+        <a href="https://aerowinmpl.com">aerowinmpl.com</a>
+        <span>Bengaluru, India</span>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Aerowin Manufacturing Pvt Ltd. All rights reserved.</span>
+      <span>AS9100 Rev D · ISO 9001:2015</span>
+    </div>
+  </footer>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/scene.js?v=5"></script>
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>
