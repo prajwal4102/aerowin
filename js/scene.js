@@ -420,7 +420,9 @@ const heroAPI = (function heroScene() {
         // on phones, lift the part above the caption block
         p.position.y = yOff + (narrow ? 0.7 : 0) + Math.sin(t * 0.9 + i) * 0.05;
         const spin = prefersReduced ? 0 : t * 0.25;
-        p.rotation.y = spin + progress * 4 + dragX;
+        // rotation comes only from the slow auto-spin and the user's own drag;
+        // page scroll never turns the model (felt twitchy on mobile)
+        p.rotation.y = spin + dragX;
         p.rotation.x = baseTilt[i] + dragY * (i === 1 ? 0.6 : 1);
       }
     }
