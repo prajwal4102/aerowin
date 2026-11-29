@@ -9,14 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=8" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
+  <!-- Import map MUST come before any module preloads/loads -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/"
+    }
+  }
+  </script>
   <!-- Start the heavy downloads immediately, in parallel with everything else -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js" />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/loaders/GLTFLoader.js" />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/loaders/DRACOLoader.js" />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/utils/BufferGeometryUtils.js" />
-  <script>
+    <script>
     // warm the HTTP cache for the draco decoder once the page has painted;
     // the model itself is fetched by the scene loader at the same moment
     addEventListener("load", function () {
@@ -85,34 +91,27 @@
       </div>
 
       <div class="showcase__caption" data-step="0">
-        <span class="showcase__index">01 — 5-AXIS MILLING</span>
-        <h3>Turbofan Engine</h3>
-        <p>Fan, compressor and turbine airfoils milled on full 5-axis
-        centres in titanium and nickel alloys — held to tight
-        aerospace tolerances.</p>
-      </div>
-      <div class="showcase__caption" data-step="1">
-        <span class="showcase__index">02 — MACHINED COMPONENTS</span>
+        <span class="showcase__index">01 — MACHINED COMPONENTS</span>
         <h3>Engine Assembly</h3>
         <p>Blocks, heads, cranks and covers — milled, turned, honed and
         inspected as complete, ready-to-run assemblies.</p>
       </div>
-      <div class="showcase__caption" data-step="2">
-        <span class="showcase__index">03 — TURN-MILL COMPLETE</span>
+      <div class="showcase__caption" data-step="1">
+        <span class="showcase__index">02 — TURN-MILL COMPLETE</span>
         <h3>Front Housing</h3>
         <p>A thin-walled front housing turn-milled from solid —
         bores, faces and mounting features finished in one clamping
         for perfect concentricity.</p>
       </div>
-      <div class="showcase__caption" data-step="3">
-        <span class="showcase__index">04 — MILL, TURN &amp; DRILL</span>
+      <div class="showcase__caption" data-step="2">
+        <span class="showcase__index">03 — MILL, TURN &amp; DRILL</span>
         <h3>Precision Housing</h3>
         <p>A flanged housing machined complete from solid billet —
         bored, pocketed and drilled in one setup, with sealing faces
         and bolt circles held to drawing tolerance.</p>
       </div>
-      <div class="showcase__caption" data-step="4">
-        <span class="showcase__index">05 — 5-AXIS FLANK MILLING</span>
+      <div class="showcase__caption" data-step="3">
+        <span class="showcase__index">04 — 5-AXIS FLANK MILLING</span>
         <h3>Impeller</h3>
         <p>Full-form impeller blades flank-milled on simultaneous
         5-axis centres — balanced, blended and polished for
@@ -124,7 +123,6 @@
         <span class="showcase__dot" data-step="1"></span>
         <span class="showcase__dot" data-step="2"></span>
         <span class="showcase__dot" data-step="3"></span>
-        <span class="showcase__dot" data-step="4"></span>
       </div>
       <p class="showcase__hint">Scroll to explore &nbsp;·&nbsp; drag to rotate</p>
     </div>
@@ -369,15 +367,7 @@
     </div>
   </footer>
 
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/"
-    }
-  }
-  </script>
-  <script type="module" src="js/scene.js?v=10"></script>
+  <script type="module" src="js/scene.js?v=11"></script>
   <script src="js/main.js?v=2"></script>
 </body>
 </html>

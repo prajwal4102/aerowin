@@ -259,8 +259,8 @@ const heroAPI = (function heroScene() {
   camera.position.set(0, 0.3, 6.4);
   addLights(scene, 1.25);
 
-  const parts = [new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group()];
-  const baseTilt = [0.3, 0.1, 0.45, 0.25, 0.55];
+  const parts = [new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group()];
+  const baseTilt = [0.1, 0.45, 0.25, 0.55];
   const N = parts.length;
   parts.forEach(p => { scene.add(p); p.visible = false; });
 
@@ -287,35 +287,28 @@ const heroAPI = (function heroScene() {
         applySteel(gltf.scene, () => steelPolished());
         gltf.scene.traverse(o => { if (o.isMesh) o.geometry.rotateX(-Math.PI / 2); }); // hub axis vertical
         if (heroAPI) heroAPI.holder.add(wrapNormalized(cloneWithMaterials(gltf.scene), 3.9));
-        parts[4].add(wrapNormalized(gltf.scene, 3.2));
-      }
-    },
-    {
-      url: "assets/models/turbofan.glb",
-      add(gltf) {
-        prepOriginalMaterials(gltf.scene);
-        parts[0].add(wrapNormalized(gltf.scene, 3.7));
+        parts[3].add(wrapNormalized(gltf.scene, 3.2));
       }
     },
     {
       url: "assets/models/engine.glb",
       add(gltf) {
         restyleAsSteel(gltf.scene);
-        parts[1].add(wrapNormalized(gltf.scene, 3.4));
+        parts[0].add(wrapNormalized(gltf.scene, 3.4));
       }
     },
     {
       url: "assets/models/front-housing.glb",
       add(gltf) {
         applySteel(gltf.scene, () => steelMachined());
-        parts[2].add(wrapNormalized(gltf.scene, 3.4));
+        parts[1].add(wrapNormalized(gltf.scene, 3.4));
       }
     },
     {
       url: "assets/models/housing-asm.glb",
       add(gltf) {
         applySteel(gltf.scene, i => (i === 0 ? steelMachined() : steelPolished()));
-        parts[3].add(wrapNormalized(gltf.scene, 3.6));
+        parts[2].add(wrapNormalized(gltf.scene, 3.6));
       }
     },
   ];
