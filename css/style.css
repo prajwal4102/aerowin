@@ -236,7 +236,7 @@ a { color: inherit; text-decoration: none; }
 .stat__label { font-size: 0.84rem; color: var(--quiet); margin-top: 6px; display: block; }
 
 /* ---------- Showcase (dark stage, Apple "Pro" style) ---------- */
-.showcase { height: 560vh; position: relative; background: #000; }
+.showcase { height: 700vh; position: relative; background: #000; }
 .showcase__sticky {
   position: sticky; top: 0; height: 100vh;
   overflow: hidden;

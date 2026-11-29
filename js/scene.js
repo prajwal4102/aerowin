@@ -260,8 +260,8 @@ const heroAPI = (function heroScene() {
   camera.position.set(0, 0.3, 6.4);
   addLights(scene, 1.25);
 
-  const parts = [new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group()];
-  const baseTilt = [0.3, 0.1, 0.45, 0.25];
+  const parts = [new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group(), new THREE.Group()];
+  const baseTilt = [0.3, 0.1, 0.45, 0.25, 0.55];
   const N = parts.length;
   parts.forEach(p => { scene.add(p); p.visible = false; });
 
@@ -290,6 +290,13 @@ const heroAPI = (function heroScene() {
     const creased = BufferGeometryUtils.toCreasedNormals(geo, Math.PI / 5);
     parts[2].add(wrapNormalized(new THREE.Mesh(creased, steelMachined()), 3.4));
   }, undefined, err => console.warn("front housing load failed", err));
+
+  /* Customer part — impeller (single STL, polished finish) */
+  stlLoader.load("assets/models/custom-impeller.stl", geo => {
+    const creased = BufferGeometryUtils.toCreasedNormals(geo, Math.PI / 5);
+    creased.rotateX(-Math.PI / 2); // Z-up STL -> hub axis vertical
+    parts[4].add(wrapNormalized(new THREE.Mesh(creased, steelPolished()), 3.2));
+  }, undefined, err => console.warn("impeller load failed", err));
 
   /* Customer part — STL assembly exported from STEP (assembly coordinates preserved) */
   const stlParts = [
