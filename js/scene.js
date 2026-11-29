@@ -318,7 +318,7 @@ const heroAPI = (function heroScene() {
       }
     },
   ];
-  (function loadNext(i) {
+  function loadNext(i) {
     if (i >= modelQueue.length) return;
     loader.load(modelQueue[i].url,
       gltf => {
@@ -328,7 +328,11 @@ const heroAPI = (function heroScene() {
       },
       undefined,
       err => { console.warn("model load failed", modelQueue[i].url, err); loadNext(i + 1); });
-  })(0);
+  }
+  // wait for the page itself (fonts, css, images) to finish before pulling
+  // megabytes of models - keeps first paint fast on slow connections
+  if (document.readyState === "complete") loadNext(0);
+  else window.addEventListener("load", () => loadNext(0));
 
   function setOpacity(group, v) {
     group.traverse(o => {

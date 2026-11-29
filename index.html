@@ -17,9 +17,12 @@
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/loaders/DRACOLoader.js" />
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/utils/BufferGeometryUtils.js" />
   <script>
-    // warm the HTTP cache for the hero model + draco decoder right away
-    ["assets/models/turbofan.glb", "assets/draco/draco_wasm_wrapper.js", "assets/draco/draco_decoder.wasm"]
-      .forEach(function (u) { fetch(u).catch(function () {}); });
+    // warm the HTTP cache for the draco decoder once the page has painted;
+    // the model itself is fetched by the scene loader at the same moment
+    addEventListener("load", function () {
+      ["assets/draco/draco_wasm_wrapper.js", "assets/draco/draco_decoder.wasm"]
+        .forEach(function (u) { fetch(u).catch(function () {}); });
+    });
   </script>
 </head>
 <body>
@@ -374,7 +377,7 @@
     }
   }
   </script>
-  <script type="module" src="js/scene.js?v=8"></script>
+  <script type="module" src="js/scene.js?v=9"></script>
   <script src="js/main.js?v=2"></script>
 </body>
 </html>
