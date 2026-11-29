@@ -242,7 +242,11 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   background: radial-gradient(ellipse 70% 55% at 50% 62%, #1c1f23 0%, #0a0b0c 55%, #000 100%);
 }
-.showcase__canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; }
+.showcase__canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab;
+  /* touch: vertical swipes scroll the page natively, horizontal swipes rotate the model */
+  touch-action: pan-y;
+}
 .showcase__canvas:active { cursor: grabbing; }
 .showcase__header {
   position: absolute; top: clamp(64px, 9vh, 100px); left: 0; right: 0;

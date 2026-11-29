@@ -227,7 +227,7 @@ const heroAPI = (function heroScene() {
 
   const clock = new THREE.Clock();
   let inView = true;
-  new IntersectionObserver(en => { inView = en[0].isIntersecting; }).observe(canvas);
+  new IntersectionObserver(en => { inView = en[en.length - 1].isIntersecting; }).observe(canvas);
 
   (function animate() {
     requestAnimationFrame(animate);
@@ -349,8 +349,11 @@ const heroAPI = (function heroScene() {
   window.addEventListener("pointermove", e => {
     if (!isDown) return;
     dragX += (e.clientX - lastX) * 0.008;
-    dragY += (e.clientY - lastY) * 0.005;
-    dragY = Math.max(-0.8, Math.min(0.8, dragY));
+    // touch spins around the vertical axis only - tilting fights page scroll
+    if (e.pointerType !== "touch") {
+      dragY += (e.clientY - lastY) * 0.005;
+      dragY = Math.max(-0.8, Math.min(0.8, dragY));
+    }
     lastX = e.clientX; lastY = e.clientY;
   }, { passive: true });
 
@@ -377,7 +380,7 @@ const heroAPI = (function heroScene() {
 
   const clock = new THREE.Clock();
   let inView = true;
-  new IntersectionObserver(en => { inView = en[0].isIntersecting; }).observe(section);
+  new IntersectionObserver(en => { inView = en[en.length - 1].isIntersecting; }).observe(section);
 
   (function animate() {
     requestAnimationFrame(animate);
