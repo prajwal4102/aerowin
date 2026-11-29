@@ -281,10 +281,19 @@ const heroAPI = (function heroScene() {
          the rest follow one by one in scroll order, so first paint is fast. ---- */
   const modelQueue = [
     {
+      // hero: the customer's own impeller - 128KB, appears near-instantly
+      url: "assets/models/impeller.glb",
+      add(gltf) {
+        applySteel(gltf.scene, () => steelPolished());
+        gltf.scene.traverse(o => { if (o.isMesh) o.geometry.rotateX(-Math.PI / 2); }); // hub axis vertical
+        if (heroAPI) heroAPI.holder.add(wrapNormalized(cloneWithMaterials(gltf.scene), 3.9));
+        parts[4].add(wrapNormalized(gltf.scene, 3.2));
+      }
+    },
+    {
       url: "assets/models/turbofan.glb",
       add(gltf) {
         prepOriginalMaterials(gltf.scene);
-        if (heroAPI) heroAPI.holder.add(wrapNormalized(cloneWithMaterials(gltf.scene), 5.2));
         parts[0].add(wrapNormalized(gltf.scene, 3.7));
       }
     },
@@ -307,14 +316,6 @@ const heroAPI = (function heroScene() {
       add(gltf) {
         applySteel(gltf.scene, i => (i === 0 ? steelMachined() : steelPolished()));
         parts[3].add(wrapNormalized(gltf.scene, 3.6));
-      }
-    },
-    {
-      url: "assets/models/impeller.glb",
-      add(gltf) {
-        applySteel(gltf.scene, () => steelPolished());
-        gltf.scene.traverse(o => { if (o.isMesh) o.geometry.rotateX(-Math.PI / 2); }); // hub axis vertical
-        parts[4].add(wrapNormalized(gltf.scene, 3.2));
       }
     },
   ];
